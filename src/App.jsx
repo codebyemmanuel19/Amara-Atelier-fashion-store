@@ -106,9 +106,9 @@ export default function App() {
             </div>
           </div>
           <div className="hero-art">
-            <div className="b b1"><Art shape="dress" fill="#c0562f" /></div>
-            <div className="b b2"><Art shape="set" fill="#2f5d50" /></div>
-            <div className="b b3"><Art shape="bag" fill="#26384f" /></div>
+            <div className="b b1"><img src="/products/hero1.jpeg" alt="Dress" /></div>
+            <div className="b b2"><img src="/products/hero2.jpeg" alt="Set" /></div>
+            <div className="b b3"><img src="/products/hero3.jpeg" alt="Bag" /></div>
           </div>
         </section>
 
