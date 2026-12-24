@@ -107,7 +107,6 @@ export default function App() {
           </div>
           <div className="hero-art">
             <div className="b b1"><img src="/products/hero1.jpeg" alt="Dress" /></div>
-            <div className="b b2"><img src="/products/hero2.jpeg" alt="Set" /></div>
             <div className="b b3"><img src="/products/hero3.jpeg" alt="Bag" /></div>
           </div>
         </section>

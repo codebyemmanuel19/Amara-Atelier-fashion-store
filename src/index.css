@@ -96,3 +96,6 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;letter-spa
 .b3{right:2%;bottom:0;width:48%;height:auto;aspect-ratio:1/1}
 .b img{object-position:center 30%}
 .b3 img{object-position:center}
+
+.b1{left:0;top:30px;width:52%;height:80%}
+.b3{right:0;top:90px;bottom:auto;width:44%;height:auto;aspect-ratio:1/1.2}
