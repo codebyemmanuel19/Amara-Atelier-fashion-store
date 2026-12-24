@@ -99,3 +99,36 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;letter-spa
 
 .b1{left:0;top:30px;width:52%;height:80%}
 .b3{right:0;top:90px;bottom:auto;width:44%;height:auto;aspect-ratio:1/1.2}
+
+.pic.click{cursor:pointer}
+.lnk{cursor:pointer}
+.detail{position:fixed;inset:0;z-index:100;background:var(--cream);overflow-y:auto}
+.d-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:rgba(247,242,235,.95);border-bottom:1px solid #e6dccd}
+.d-back{font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--ink)}
+.d-shop{font-family:'Playfair Display',serif;font-size:20px}
+.d-wrap{max-width:1000px;margin:0 auto;padding:22px 20px;display:grid;gap:24px}
+.d-main{border-radius:22px;overflow:hidden;aspect-ratio:4/5;display:grid;place-items:center}
+.d-main img{width:100%;height:100%;object-fit:cover}
+.d-main .art{width:50%}
+.d-thumbs{display:flex;gap:10px;margin-top:12px}
+.d-thumbs button{width:72px;height:90px;border-radius:12px;overflow:hidden;border:2px solid transparent;padding:0}
+.d-thumbs button.on{border-color:var(--ink)}
+.d-thumbs img{width:100%;height:100%;object-fit:cover}
+.d-info h2{font-family:'Playfair Display',serif;font-size:32px;margin:4px 0 6px;line-height:1.1}
+.d-price{font-size:24px;display:block;margin-bottom:12px}
+.d-desc{color:var(--mut);line-height:1.5;margin-bottom:18px}
+.d-label{font-weight:600;font-size:14px;margin-bottom:8px}
+.d-sizes{margin-bottom:20px}
+.d-sizes button{width:48px;height:44px;font-size:15px}
+.d-order{display:block;text-align:center;padding:16px;border-radius:999px;font-weight:700;font-size:17px}
+.d-points{margin:18px 0 0;padding-left:18px;color:var(--mut);line-height:1.8;font-size:14px}
+.d-more{max-width:1000px;margin:0 auto;padding:10px 20px 60px}
+.d-more h3{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:14px}
+.d-row{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.d-mini{text-align:left;display:flex;flex-direction:column;gap:6px}
+.d-mini-pic{border-radius:16px;overflow:hidden;aspect-ratio:4/5;display:grid;place-items:center}
+.d-mini-pic img{width:100%;height:100%;object-fit:cover}
+.d-mini-pic .art{width:50%}
+.d-mini-name{font-weight:600;font-size:14px}
+.d-mini-price{color:var(--mut);font-size:14px}
+@media(min-width:800px){.d-wrap{grid-template-columns:1.1fr 1fr;align-items:start;padding-top:32px}.d-row{grid-template-columns:repeat(4,1fr)}}

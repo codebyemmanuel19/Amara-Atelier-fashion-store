@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 // Change this to the shop's WhatsApp number (country code, no + or spaces)
 const WHATSAPP = '234XXXXXXXXXX'
@@ -6,14 +6,14 @@ const SHOP = 'Amara Atelier'
 
 // Add a photo by putting it in the public folder and setting img: '/dress1.jpg'
 const PRODUCTS = [
-  { id: 1, name: 'Zuri Wrap Dress', cat: 'Dresses', price: 28000, tag: 'New', shape: 'dress', bg: '#f3dccd', fill: '#c0562f' },
-  { id: 2, name: 'Ada Satin Midi', cat: 'Dresses', price: 32500, shape: 'dress', bg: '#dfe6dc', fill: '#2f5d50' },
-  { id: 3, name: 'Nia Linen Set', cat: 'Sets', price: 38000, tag: 'Best seller', shape: 'set', bg: '#ece3d3', fill: '#a8834f' },
-  { id: 4, name: 'Kemi Ankara Co-ord', cat: 'Sets', price: 35000, shape: 'set', bg: '#f5e2b8', fill: '#1f4f9c' },
-  { id: 5, name: 'Efe Ruffle Top', cat: 'Tops', price: 16500, tag: 'New', shape: 'top', bg: '#e9dcec', fill: '#7a3b86' },
-  { id: 6, name: 'Tolu Corset Top', cat: 'Tops', price: 14000, shape: 'top', bg: '#f1d9d9', fill: '#8c2f3b' },
-  { id: 7, name: 'Lola Mini Bag', cat: 'Bags', price: 22000, shape: 'bag', bg: '#dde5ee', fill: '#26384f' },
-  { id: 8, name: 'Sade Tote Bag', cat: 'Bags', price: 26500, shape: 'bag', bg: '#efe4d6', fill: '#5a3a28' },
+  { id: 1, img: '/products/dress1.jpeg', name: 'Ankara Wrap Dress', cat: 'Dresses', price: 28000, tag: 'New', shape: 'dress', bg: '#f3dccd', fill: '#c0562f' },
+  { id: 2, img: '/products/dress2.jpeg', name: 'Satin Midi Dress', cat: 'Dresses', price: 32500, shape: 'dress', bg: '#dfe6dc', fill: '#2f5d50' },
+  { id: 3, name: 'Linen Two-Piece Set', cat: 'Sets', price: 38000, tag: 'Best seller', shape: 'set', bg: '#ece3d3', fill: '#a8834f' },
+  { id: 4, name: 'Ankara Co-ord Set', cat: 'Sets', price: 35000, shape: 'set', bg: '#f5e2b8', fill: '#1f4f9c' },
+  { id: 5, name: 'Ruffle Top', cat: 'Tops', price: 16500, tag: 'New', shape: 'top', bg: '#e9dcec', fill: '#7a3b86' },
+  { id: 6, name: 'Corset Top', cat: 'Tops', price: 14000, shape: 'top', bg: '#f1d9d9', fill: '#8c2f3b' },
+  { id: 7, name: 'Mini Handbag', cat: 'Bags', price: 22000, shape: 'bag', bg: '#dde5ee', fill: '#26384f' },
+  { id: 8, name: 'Leather Tote Bag', cat: 'Bags', price: 26500, shape: 'bag', bg: '#efe4d6', fill: '#5a3a28' },
 ]
 const CATS = ['All', 'Dresses', 'Sets', 'Tops', 'Bags']
 const SIZES = ['S', 'M', 'L', 'XL']
@@ -41,19 +41,19 @@ function Art({ shape, fill }) {
   )
 }
 
-function Card({ p }) {
+function Card({ p, onOpen }) {
   const [size, setSize] = useState('M')
   const isBag = p.shape === 'bag'
   const msg = `Hello ${SHOP}, I want to order: ${p.name} (${naira(p.price)})${isBag ? '' : ', size ' + size}.`
   return (
     <article className="card">
-      <div className="pic" style={{ background: p.bg }}>
+      <div className="pic click" style={{ background: p.bg }} onClick={() => onOpen(p)}>
         {p.tag && <span className="badge">{p.tag}</span>}
         {p.img ? <img src={p.img} alt={p.name} loading="lazy" /> : <Art shape={p.shape} fill={p.fill} />}
       </div>
       <div className="info">
         <div className="row">
-          <h3>{p.name}</h3>
+          <h3 className="lnk" onClick={() => onOpen(p)}>{p.name}</h3>
           <strong>{naira(p.price)}</strong>
         </div>
         <p className="cat">{p.cat}</p>
@@ -72,9 +72,92 @@ function Card({ p }) {
   )
 }
 
+const DESC = {
+  Dresses: 'A soft, flattering dress for dinners, church, weddings and weekends.',
+  Sets: 'Two pieces made to be worn together. Easy to dress up or down.',
+  Tops: 'A stylish top that goes with jeans, skirts and trousers.',
+  Bags: 'A well-made bag with space for your phone, wallet and daily things.',
+}
+
+function Detail({ p, onClose, onPick }) {
+  const photos = p.imgs ? p.imgs : p.img ? [p.img] : []
+  const [i, setI] = useState(0)
+  const [size, setSize] = useState('M')
+  const isBag = p.shape === 'bag'
+  const msg = `Hello ${SHOP}, I want to order: ${p.name} (${naira(p.price)})${isBag ? '' : ', size ' + size}.`
+  const more = PRODUCTS.filter((x) => x.id !== p.id).slice(0, 4)
+  useEffect(() => {
+    const k = (e) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', k)
+    document.body.style.overflow = 'hidden'
+    return () => { window.removeEventListener('keydown', k); document.body.style.overflow = '' }
+  }, [onClose])
+  return (
+    <div className="detail" role="dialog" aria-label={p.name}>
+      <div className="d-top">
+        <button className="d-back" onClick={onClose}>? Back</button>
+        <strong className="d-shop">{SHOP}</strong>
+      </div>
+      <div className="d-wrap">
+        <div className="d-gal">
+          <div className="d-main" style={{ background: p.bg }}>
+            {photos.length ? <img src={photos[i]} alt={p.name} /> : <Art shape={p.shape} fill={p.fill} />}
+          </div>
+          {photos.length > 1 && (
+            <div className="d-thumbs">
+              {photos.map((src, n) => (
+                <button key={src} className={n === i ? 'on' : ''} onClick={() => setI(n)} aria-label={'Photo ' + (n + 1)}>
+                  <img src={src} alt="" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="d-info">
+          <p className="cat">{p.cat}</p>
+          <h2>{p.name}</h2>
+          <strong className="d-price">{naira(p.price)}</strong>
+          <p className="d-desc">{DESC[p.cat]}</p>
+          {isBag ? (
+            <p className="one">One size</p>
+          ) : (
+            <>
+              <p className="d-label">Choose your size</p>
+              <div className="sizes d-sizes">
+                {SIZES.map((s) => (
+                  <button key={s} className={s === size ? 'on' : ''} onClick={() => setSize(s)} aria-pressed={s === size}>{s}</button>
+                ))}
+              </div>
+            </>
+          )}
+          <a className="wa d-order" href={wa(msg)} target="_blank" rel="noreferrer">Order on WhatsApp</a>
+          <ul className="d-points">
+            <li>Delivery nationwide</li>
+            <li>Confirm price and payment on WhatsApp</li>
+          </ul>
+        </div>
+      </div>
+      <div className="d-more">
+        <h3>You may also like</h3>
+        <div className="d-row">
+          {more.map((x) => (
+            <button key={x.id} className="d-mini" onClick={() => onPick(x)}>
+              <span className="d-mini-pic" style={{ background: x.bg }}>
+                {x.img || (x.imgs && x.imgs[0]) ? <img src={x.img || x.imgs[0]} alt="" /> : <Art shape={x.shape} fill={x.fill} />}
+              </span>
+              <span className="d-mini-name">{x.name}</span>
+              <span className="d-mini-price">{naira(x.price)}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
 export default function App() {
   const [cat, setCat] = useState('All')
   const [open, setOpen] = useState(false)
+  const [view, setView] = useState(null)
   const list = cat === 'All' ? PRODUCTS : PRODUCTS.filter((p) => p.cat === cat)
   const go = (c) => {
     setCat(c)
@@ -126,7 +209,7 @@ export default function App() {
               ))}
             </div>
           </div>
-          <div className="grid">{list.map((p) => <Card key={p.id} p={p} />)}</div>
+          <div className="grid">{list.map((p) => <Card key={p.id} p={p} onOpen={setView} />)}</div>
         </section>
 
         <section id="sets" className="capsule">
@@ -148,6 +231,7 @@ export default function App() {
         </section>
       </main>
 
+      {view && <Detail key={view.id} p={view} onClose={() => setView(null)} onPick={setView} />}
       <footer className="foot">
         <strong>{SHOP}</strong>
         <span>Demo store by CodeByEmmanuel · not a real shop</span>
