@@ -144,3 +144,7 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;letter-spa
 
 .d-mini-pic img{object-fit:cover;object-position:center top}
 .d-main img{object-fit:cover;object-position:center top}
+
+.d-main{aspect-ratio:auto;height:min(78vh,760px)}
+.d-main img{object-fit:contain;object-position:center}
+@media(max-width:799px){.d-main{height:62vh}}
