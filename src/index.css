@@ -132,3 +132,10 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;letter-spa
 .d-mini-name{font-weight:600;font-size:14px}
 .d-mini-price{color:var(--mut);font-size:14px}
 @media(min-width:800px){.d-wrap{grid-template-columns:1.1fr 1fr;align-items:start;padding-top:32px}.d-row{grid-template-columns:repeat(4,1fr)}}
+
+.pic{overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.d-main{position:relative}
+.d-main img{position:absolute;inset:0}
+.d-mini-pic{position:relative}
+.d-mini-pic img{position:absolute;inset:0}
