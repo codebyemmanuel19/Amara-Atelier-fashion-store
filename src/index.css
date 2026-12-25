@@ -139,3 +139,5 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;letter-spa
 .d-main img{position:absolute;inset:0}
 .d-mini-pic{position:relative}
 .d-mini-pic img{position:absolute;inset:0}
+
+@media(max-width:799px){.d-main{aspect-ratio:auto;height:58vh}.d-main img{object-position:center top}}

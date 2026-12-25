@@ -95,7 +95,7 @@ function Detail({ p, onClose, onPick }) {
   return (
     <div className="detail" role="dialog" aria-label={p.name}>
       <div className="d-top">
-        <button className="d-back" onClick={onClose}>? Back</button>
+        <button className="d-back" onClick={onClose}>&larr; Back</button>
         <strong className="d-shop">{SHOP}</strong>
       </div>
       <div className="d-wrap">
