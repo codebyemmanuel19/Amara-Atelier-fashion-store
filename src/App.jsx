@@ -12,8 +12,8 @@ const PRODUCTS = [
   { id: 4, img: '/products/set2.jpeg', name: 'Ankara Co-ord Set', cat: 'Sets', price: 35000, shape: 'set', bg: '#f5e2b8', fill: '#1f4f9c' },
   { id: 5, img: '/products/top1.jpeg', name: 'Ruffle Top', cat: 'Tops', price: 16500, tag: 'New', shape: 'top', bg: '#e9dcec', fill: '#7a3b86' },
   { id: 6, img: '/products/top2.jpeg', name: 'Corset Top', cat: 'Tops', price: 14000, shape: 'top', bg: '#f1d9d9', fill: '#8c2f3b' },
-  { id: 7, name: 'Mini Handbag', cat: 'Bags', price: 22000, shape: 'bag', bg: '#dde5ee', fill: '#26384f' },
-  { id: 8, name: 'Leather Tote Bag', cat: 'Bags', price: 26500, shape: 'bag', bg: '#efe4d6', fill: '#5a3a28' },
+  { id: 7, img: '/products/bag1.jpeg', name: 'Mini Handbag', cat: 'Bags', price: 22000, shape: 'bag', bg: '#dde5ee', fill: '#26384f' },
+  { id: 8, img: '/products/bag2.jpeg', name: 'Leather Tote Bag', cat: 'Bags', price: 26500, shape: 'bag', bg: '#efe4d6', fill: '#5a3a28' },
 ]
 const CATS = ['All', 'Dresses', 'Sets', 'Tops', 'Bags']
 const SIZES = ['S', 'M', 'L', 'XL']
