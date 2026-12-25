@@ -8,10 +8,10 @@ const SHOP = 'Amara Atelier'
 const PRODUCTS = [
   { id: 1, img: '/products/dress1.jpeg', name: 'Ankara Wrap Dress', cat: 'Dresses', price: 28000, tag: 'New', shape: 'dress', bg: '#f3dccd', fill: '#c0562f' },
   { id: 2, img: '/products/dress2.jpeg', name: 'Satin Midi Dress', cat: 'Dresses', price: 32500, shape: 'dress', bg: '#dfe6dc', fill: '#2f5d50' },
-  { id: 3, name: 'Linen Two-Piece Set', cat: 'Sets', price: 38000, tag: 'Best seller', shape: 'set', bg: '#ece3d3', fill: '#a8834f' },
-  { id: 4, name: 'Ankara Co-ord Set', cat: 'Sets', price: 35000, shape: 'set', bg: '#f5e2b8', fill: '#1f4f9c' },
-  { id: 5, name: 'Ruffle Top', cat: 'Tops', price: 16500, tag: 'New', shape: 'top', bg: '#e9dcec', fill: '#7a3b86' },
-  { id: 6, name: 'Corset Top', cat: 'Tops', price: 14000, shape: 'top', bg: '#f1d9d9', fill: '#8c2f3b' },
+  { id: 3, img: '/products/set1.jpeg', name: 'Linen Two-Piece Set', cat: 'Sets', price: 38000, tag: 'Best seller', shape: 'set', bg: '#ece3d3', fill: '#a8834f' },
+  { id: 4, img: '/products/set2.jpeg', name: 'Ankara Co-ord Set', cat: 'Sets', price: 35000, shape: 'set', bg: '#f5e2b8', fill: '#1f4f9c' },
+  { id: 5, img: '/products/top1.jpeg', name: 'Ruffle Top', cat: 'Tops', price: 16500, tag: 'New', shape: 'top', bg: '#e9dcec', fill: '#7a3b86' },
+  { id: 6, img: '/products/top2.jpeg', name: 'Corset Top', cat: 'Tops', price: 14000, shape: 'top', bg: '#f1d9d9', fill: '#8c2f3b' },
   { id: 7, name: 'Mini Handbag', cat: 'Bags', price: 22000, shape: 'bag', bg: '#dde5ee', fill: '#26384f' },
   { id: 8, name: 'Leather Tote Bag', cat: 'Bags', price: 26500, shape: 'bag', bg: '#efe4d6', fill: '#5a3a28' },
 ]
