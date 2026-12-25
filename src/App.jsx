@@ -159,6 +159,20 @@ export default function App() {
   const [open, setOpen] = useState(false)
   const [view, setView] = useState(null)
   const list = cat === 'All' ? PRODUCTS : PRODUCTS.filter((p) => p.cat === cat)
+  useEffect(() => {
+    const els = document.querySelectorAll('.card:not(.in), .steps > div:not(.in), .capsule:not(.in), .cats button:not(.in)')
+    if (!('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in')
+          io.unobserve(e.target)
+        }
+      })
+    }, { threshold: 0.12 })
+    els.forEach((el) => { el.classList.add('rv'); io.observe(el) })
+    return () => io.disconnect()
+  }, [cat])
   const go = (c) => {
     setCat(c)
     document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' })
