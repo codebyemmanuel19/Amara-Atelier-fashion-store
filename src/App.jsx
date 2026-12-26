@@ -8,12 +8,12 @@ const SHOP = 'Amara Atelier'
 const PRODUCTS = [
   { id: 1, img: '/products/ankara-wrap-dress/1.jpeg', imgs: ['/products/ankara-wrap-dress/1.jpeg', '/products/ankara-wrap-dress/2.jpeg', '/products/ankara-wrap-dress/3.jpeg', '/products/ankara-wrap-dress/4.jpeg'], name: 'Burgundy Evening Gown', cat: 'Dresses', price: 45000, tag: 'New', shape: 'dress', bg: '#f3dccd', fill: '#c0562f' },
   { id: 2, img: '/products/satin-midi-dress/1.jpeg', imgs: ['/products/satin-midi-dress/1.jpeg', '/products/satin-midi-dress/2.jpeg', '/products/satin-midi-dress/3.jpeg', '/products/satin-midi-dress/4.jpeg'], name: 'Satin Midi Dress', cat: 'Dresses', price: 32500, shape: 'dress', bg: '#dfe6dc', fill: '#2f5d50' },
-  { id: 3, img: '/products/set1.jpeg', name: 'Linen Two-Piece Set', cat: 'Sets', price: 38000, tag: 'Best seller', shape: 'set', bg: '#ece3d3', fill: '#a8834f' },
-  { id: 4, img: '/products/set2.jpeg', name: 'Ankara Co-ord Set', cat: 'Sets', price: 35000, shape: 'set', bg: '#f5e2b8', fill: '#1f4f9c' },
-  { id: 5, img: '/products/top1.jpeg', name: 'Ruffle Top', cat: 'Tops', price: 16500, tag: 'New', shape: 'top', bg: '#e9dcec', fill: '#7a3b86' },
-  { id: 6, img: '/products/top2.jpeg', name: 'Corset Top', cat: 'Tops', price: 14000, shape: 'top', bg: '#f1d9d9', fill: '#8c2f3b' },
-  { id: 7, img: '/products/bag1.jpeg', name: 'Mini Handbag', cat: 'Bags', price: 22000, shape: 'bag', bg: '#dde5ee', fill: '#26384f' },
-  { id: 8, img: '/products/bag2.jpeg', name: 'Leather Tote Bag', cat: 'Bags', price: 26500, shape: 'bag', bg: '#efe4d6', fill: '#5a3a28' },
+  { id: 3, img: '/products/linen-two-piece-set/1.jpeg', imgs: ['/products/linen-two-piece-set/1.jpeg', '/products/linen-two-piece-set/2.jpeg', '/products/linen-two-piece-set/3.jpeg', '/products/linen-two-piece-set/4.jpeg'], name: 'Linen Two-Piece Set', cat: 'Sets', price: 38000, tag: 'Best seller', shape: 'set', bg: '#ece3d3', fill: '#a8834f' },
+  { id: 4, img: '/products/ankara-coord-set/1.jpeg', imgs: ['/products/ankara-coord-set/1.jpeg', '/products/ankara-coord-set/2.jpeg', '/products/ankara-coord-set/3.jpeg', '/products/ankara-coord-set/4.jpeg'], name: 'Ankara Co-ord Set', cat: 'Sets', price: 35000, shape: 'set', bg: '#f5e2b8', fill: '#1f4f9c' },
+  { id: 5, img: '/products/ruffle-top/1.jpeg', imgs: ['/products/ruffle-top/1.jpeg', '/products/ruffle-top/2.jpeg', '/products/ruffle-top/3.jpeg', '/products/ruffle-top/4.jpeg'], name: 'Ruffle Top', cat: 'Tops', price: 16500, tag: 'New', shape: 'top', bg: '#e9dcec', fill: '#7a3b86' },
+  { id: 6, img: '/products/corset-top/1.jpeg', imgs: ['/products/corset-top/1.jpeg', '/products/corset-top/2.jpeg', '/products/corset-top/3.jpeg', '/products/corset-top/4.jpeg'], name: 'Corset Top', cat: 'Tops', price: 14000, shape: 'top', bg: '#f1d9d9', fill: '#8c2f3b' },
+  { id: 7, img: '/products/mini-handbag/1.jpeg', imgs: ['/products/mini-handbag/1.jpeg', '/products/mini-handbag/2.jpeg', '/products/mini-handbag/3.jpeg', '/products/mini-handbag/4.jpeg'], name: 'Mini Handbag', cat: 'Bags', price: 22000, shape: 'bag', bg: '#dde5ee', fill: '#26384f' },
+  { id: 8, img: '/products/leather-tote-bag/1.jpeg', imgs: ['/products/leather-tote-bag/1.jpeg', '/products/leather-tote-bag/2.jpeg', '/products/leather-tote-bag/3.jpeg', '/products/leather-tote-bag/4.jpeg'], name: 'Leather Tote Bag', cat: 'Bags', price: 26500, shape: 'bag', bg: '#efe4d6', fill: '#5a3a28' },
 ]
 const CATS = ['All', 'Dresses', 'Sets', 'Tops', 'Bags']
 const SIZES = ['S', 'M', 'L', 'XL']
