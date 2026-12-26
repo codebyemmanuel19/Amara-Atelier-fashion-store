@@ -6,7 +6,7 @@ const SHOP = 'Amara Atelier'
 
 // Add a photo by putting it in the public folder and setting img: '/dress1.jpg'
 const PRODUCTS = [
-  { id: 1, img: '/products/dress1.jpeg', name: 'Ankara Wrap Dress', cat: 'Dresses', price: 28000, tag: 'New', shape: 'dress', bg: '#f3dccd', fill: '#c0562f' },
+  { id: 1, img: '/products/ankara-wrap-dress/1.jpeg', imgs: ['/products/ankara-wrap-dress/1.jpeg', '/products/ankara-wrap-dress/2.jpeg', '/products/ankara-wrap-dress/3.jpeg', '/products/ankara-wrap-dress/4.jpeg'], name: 'Ankara Wrap Dress', cat: 'Dresses', price: 28000, tag: 'New', shape: 'dress', bg: '#f3dccd', fill: '#c0562f' },
   { id: 2, img: '/products/dress2.jpeg', name: 'Satin Midi Dress', cat: 'Dresses', price: 32500, shape: 'dress', bg: '#dfe6dc', fill: '#2f5d50' },
   { id: 3, img: '/products/set1.jpeg', name: 'Linen Two-Piece Set', cat: 'Sets', price: 38000, tag: 'Best seller', shape: 'set', bg: '#ece3d3', fill: '#a8834f' },
   { id: 4, img: '/products/set2.jpeg', name: 'Ankara Co-ord Set', cat: 'Sets', price: 35000, shape: 'set', bg: '#f5e2b8', fill: '#1f4f9c' },
